@@ -245,6 +245,10 @@
 	margin-block-end: 0.4rem;
 }
 
+.article-meta time {
+	font-family: var(--font-mono);
+}
+
 .article-meta dd {
 	display: flex;
 	align-items: center;
