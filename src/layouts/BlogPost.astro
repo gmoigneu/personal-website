@@ -22,7 +22,7 @@ type Props = CollectionEntry<'blog'>['data'] & {
 
 const { title, description, summary, pubDate, updatedDate, heroImage, category, mark, readingMinutes, headings, related } = Astro.props;
 const sections = headings.filter((heading) => heading.depth === 2);
-const showContents = sections.length > 1;
+const showContents = sections.length >= 3;
 const socialImage = articleSocialImage(Astro.props);
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 ---

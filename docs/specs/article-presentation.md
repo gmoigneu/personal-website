@@ -3,7 +3,7 @@
 [GitHub issue #6](https://github.com/gmoigneu/personal-website/issues/6)
 
 - `/blog/` shows every article, newest first. The first card is featured. Cards show the title, description, publication date, and estimated reading time.
-- Article pages show a typographic tile, title, description or summary, author, publication date, and estimated reading time. Longer articles have section links in a desktop sidebar and a disclosure on narrow screens. Related articles favor the same category when available.
+- Article pages show a typographic tile, title, description or summary, author, publication date, and estimated reading time. Articles with at least three level-two headings have section links in a desktop sidebar and a disclosure on narrow screens. Related articles favor the same category when available.
 - Existing article URLs, heading IDs, Markdown and MDX rendering, social preview cards, `/rss.xml`, and sitemap remain compatible with the current site.
 - “How a software factory earns automatic approval” has its own page at `/blog/earn-automatic-approval/`. Preserve the source prose, original publication date, section anchors, and seven SVGs with their alt text.
 - The article and its navigation work with JavaScript disabled. When the Clipboard API is available, the share control copies the canonical URL and reports success or failure.

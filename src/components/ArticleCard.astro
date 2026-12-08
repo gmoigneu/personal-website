@@ -15,7 +15,7 @@ const Heading = headingLevel === 2 ? 'h2' : 'h3';
 ---
 
 <article class:list={['article-card', { 'article-card-featured': featured }]}>
-	<a class="article-card-link" href={articlePath(post.id)}>
+	<a class="article-card-link" href={articlePath(post.id)} aria-label={title}>
 		<div class="article-card-meta">
 			{category && <span class="article-card-category">{category}</span>}
 			<time datetime={pubDate.toISOString()}>{formatArticleDate(pubDate, 'short')}</time>

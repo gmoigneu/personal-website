@@ -253,6 +253,14 @@
 	border-radius: 50%;
 }
 
+[data-article-share] {
+	min-width: 4.5rem;
+}
+
+[data-article-share]:not([data-share-ready]) {
+	visibility: hidden;
+}
+
 .article-share-controls {
 	position: relative;
 }
