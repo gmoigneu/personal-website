@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { cp, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -25,8 +25,12 @@ test('built pages publish valid branded cards and respect explicit overrides', a
 		for (const file of ['package.json', 'astro.config.mjs', 'tsconfig.json']) {
 			await cp(path.join(root, file), path.join(temporary, file));
 		}
-		for (const directory of ['node_modules', 'public']) {
-			await symlink(path.join(root, directory), path.join(temporary, directory), 'dir');
+		await symlink(path.join(root, 'public'), path.join(temporary, 'public'), 'dir');
+		// Keep Astro and Vite caches local to the fixture build.
+		await mkdir(path.join(temporary, 'node_modules'));
+		for (const name of await readdir(path.join(root, 'node_modules'))) {
+			if (name.startsWith('.')) continue;
+			await symlink(path.join(root, 'node_modules', name), path.join(temporary, 'node_modules', name), 'dir');
 		}
 		await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#AD3C16' } })
 			.png().toFile(path.join(temporary, 'src/assets/social-override.png'));
