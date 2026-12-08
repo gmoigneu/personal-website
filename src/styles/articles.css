@@ -228,7 +228,7 @@
 	cursor: pointer;
 }
 
-.article-wrap :is(a, button, summary):focus-visible {
+:is(.article-wrap, .home-articles) :is(a, button, summary):focus-visible {
 	outline: 2px solid var(--color-link);
 	outline-offset: 4px;
 }
