@@ -4,8 +4,10 @@ import ArticleCard from '../components/ArticleCard.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Navigation from '../components/Navigation.astro';
+import StructuredData from '../components/StructuredData.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { newestFirst } from '../lib/articles';
+import { authorProfile } from '../lib/author';
 import '../styles/articles.css';
 
 const posts = newestFirst(await getCollection('blog')).slice(0, 4);
@@ -27,91 +29,74 @@ function formatDate(date: Date) {
 <html lang="en">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<script is:inline type="application/ld+json" set:html={JSON.stringify({
-			"@context": "https://schema.org",
-			"@type": "Person",
-			"name": "Guillaume Moigneu",
-			"alternateName": "G/",
-			"description": SITE_DESCRIPTION,
-			"url": "https://guillaume.id",
-			"jobTitle": "Field CTO",
-			"worksFor": {
-				"@type": "Organization",
-				"name": "Upsun",
-				"url": "https://upsun.com"
-			},
-			"sameAs": [
-				"https://github.com/gmoigneu",
-				"https://linkedin.com/in/guillaumemoigneu",
-				"https://bsky.app/profile/nls.io"
-			],
-			"knowsAbout": ["AI Agents", "Product Development", "Software Engineering", "Cloud Computing", "Sustainability"]
-		})} />
+		<StructuredData data={{ '@context': 'https://schema.org', ...authorProfile(Astro.site ?? Astro.url) }} />
 	</head>
 	<body class="bg-[var(--color-background)] font-body min-h-full flex flex-col">
 		<Navigation currentPage="home" />
 
-		<!-- Hero Section -->
-		<section class="px-4 sm:px-8 md:px-16 pt-8 sm:pt-12 md:pt-16 pb-8 sm:pb-10 md:pb-12">
-			<div class="max-w-[760px] flex flex-col gap-6">
-				<h1 class="font-display text-[36px] sm:text-[52px] md:text-[72px] italic font-normal tracking-[-1px] sm:tracking-[-1.5px] md:tracking-[-2px] text-[var(--color-text-primary)]">Guillaume Moigneu</h1>
-				<p class="font-body text-[18px] leading-[1.6] text-[var(--color-text-secondary)]">
-					I’m obsessed with how AI agents are changing who does what at work, starting with product and engineering teams. I write about my experiments with agentic software factories and workflows that help engineers build and ship software faster.
-				</p>
-				<p class="font-body text-[16px] text-[var(--color-text-secondary)]">Field CTO at Upsun.</p>
-			</div>
-		</section>
+		<main class="flex flex-1 flex-col">
+			<!-- Hero Section -->
+			<section class="px-4 sm:px-8 md:px-16 pt-8 sm:pt-12 md:pt-16 pb-8 sm:pb-10 md:pb-12">
+				<div class="max-w-[760px] flex flex-col gap-6">
+					<h1 class="font-display text-[36px] sm:text-[52px] md:text-[72px] italic font-normal tracking-[-1px] sm:tracking-[-1.5px] md:tracking-[-2px] text-[var(--color-text-primary)]">Guillaume Moigneu</h1>
+					<p class="font-body text-[18px] leading-[1.6] text-[var(--color-text-secondary)]">
+						I’m obsessed with how AI agents are changing who does what at work, starting with product and engineering teams. I write about my experiments with agentic software factories and workflows that help engineers build and ship software faster.
+					</p>
+					<p class="font-body text-[16px] text-[var(--color-text-secondary)]">Field CTO at Upsun.</p>
+				</div>
+			</section>
 
-		<!-- Divider -->
-		<div class="h-px bg-[var(--color-divider)]"></div>
-
-		<section class="home-articles mx-4 sm:mx-8 md:mx-16 max-w-[76rem] pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-14 md:pb-16 flex flex-1 flex-col gap-8" aria-labelledby="recent-articles">
-			<div class="flex items-end justify-between pt-4">
-				<h2 id="recent-articles" class="font-body text-[11px] font-bold tracking-[2px] text-[var(--color-text-primary)] uppercase">Recent articles</h2>
-				<a href="/blog/" class="font-body text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--color-link)]" aria-label="View all articles">View all &rarr;</a>
-			</div>
-
-			<div class="article-grid article-grid--two-columns">
-				{posts.map((post) => <ArticleCard post={post} headingLevel={3} />)}
-			</div>
-		</section>
-
-		<!-- Divider -->
-		<div class="h-px bg-[var(--color-divider)]"></div>
-
-		<!-- Publications Section -->
-		<section class="px-4 sm:px-8 md:px-16 pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-14 md:pb-16 flex flex-col gap-8">
-			<!-- Section Header -->
-			<div class="flex items-end justify-between pt-4">
-				<span class="font-body text-[11px] font-bold tracking-[2px] text-[var(--color-text-primary)]">RECENT PUBLICATIONS</span>
-				<a href="/publications" class="font-body text-[12px] text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]">View all &rarr;</a>
-			</div>
-
-			<!-- Section Divider -->
+			<!-- Divider -->
 			<div class="h-px bg-[var(--color-divider)]"></div>
 
-			<!-- Publications List -->
-			<div class="flex flex-col">
-				{publications.map((pub, index) => (
-					<>
-						<article class="py-8 flex flex-col gap-4">
-							<div class="flex items-center gap-4">
-								<time class="font-mono text-[12px] tracking-[0.5px] text-[var(--color-text-muted)]">{formatDate(pub.data.pubDate)}</time>
-								<span class="text-[var(--color-text-muted)]">&bull;</span>
-								<span class="font-body text-[12px] text-[var(--color-text-muted)]">{pub.data.source}</span>
-							</div>
-							<a href={pub.data.url} target="_blank" rel="noopener noreferrer" class="block">
-								<h2 class="font-display text-[32px] font-semibold tracking-[-0.5px] text-[var(--color-text-primary)] hover:text-[var(--color-accent)]">{pub.data.title}</h2>
-							</a>
-							<p class="font-body text-[16px] leading-[1.5] text-[var(--color-text-secondary)] max-w-[680px]">{pub.data.description}</p>
-						</article>
-						{index < publications.length - 1 && (
-							<div class="h-px bg-[var(--color-divider)]"></div>
-						)}
-					</>
-				))}
-			</div>
-		</section>
+			<section class="home-articles mx-4 sm:mx-8 md:mx-16 max-w-[76rem] pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-14 md:pb-16 flex flex-1 flex-col gap-8" aria-labelledby="recent-articles">
+				<div class="flex items-end justify-between pt-4">
+					<h2 id="recent-articles" class="font-body text-[11px] font-bold tracking-[2px] text-[var(--color-text-primary)] uppercase">Recent articles</h2>
+					<a href="/blog/" class="font-body text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--color-link)]" aria-label="View all articles">View all &rarr;</a>
+				</div>
+
+				<div class="article-grid article-grid--two-columns">
+					{posts.map((post) => <ArticleCard post={post} headingLevel={3} />)}
+				</div>
+			</section>
+
+			<!-- Divider -->
+			<div class="h-px bg-[var(--color-divider)]"></div>
+
+			<!-- Publications Section -->
+			<section class="px-4 sm:px-8 md:px-16 pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-14 md:pb-16 flex flex-col gap-8">
+				<!-- Section Header -->
+				<div class="flex items-end justify-between pt-4">
+					<span class="font-body text-[11px] font-bold tracking-[2px] text-[var(--color-text-primary)]">RECENT PUBLICATIONS</span>
+					<a href="/publications/" class="font-body text-[12px] text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]">View all &rarr;</a>
+				</div>
+
+				<!-- Section Divider -->
+				<div class="h-px bg-[var(--color-divider)]"></div>
+
+				<!-- Publications List -->
+				<div class="flex flex-col">
+					{publications.map((pub, index) => (
+						<>
+							<article class="py-8 flex flex-col gap-4">
+								<div class="flex items-center gap-4">
+									<time class="font-mono text-[12px] tracking-[0.5px] text-[var(--color-text-muted)]">{formatDate(pub.data.pubDate)}</time>
+									<span class="text-[var(--color-text-muted)]">&bull;</span>
+									<span class="font-body text-[12px] text-[var(--color-text-muted)]">{pub.data.source}</span>
+								</div>
+								<a href={pub.data.url} target="_blank" rel="noopener noreferrer" class="block">
+									<h2 class="font-display text-[32px] font-semibold tracking-[-0.5px] text-[var(--color-text-primary)] hover:text-[var(--color-accent)]">{pub.data.title}</h2>
+								</a>
+								<p class="font-body text-[16px] leading-[1.5] text-[var(--color-text-secondary)] max-w-[680px]">{pub.data.description}</p>
+							</article>
+							{index < publications.length - 1 && (
+								<div class="h-px bg-[var(--color-divider)]"></div>
+							)}
+						</>
+					))}
+				</div>
+			</section>
+		</main>
 
 		<Footer />
 	</body>

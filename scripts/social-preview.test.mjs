@@ -16,6 +16,12 @@ function metadata(html) {
 	return values;
 }
 
+function structuredData(html) {
+	const script = html.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/);
+	assert.ok(script, 'Expected JSON-LD in the built page');
+	return JSON.parse(script[1]);
+}
+
 test('built pages publish valid branded cards and respect explicit overrides', async () => {
 	const root = process.cwd();
 	const temporary = await mkdtemp(path.join(tmpdir(), 'social-preview-'));
@@ -62,13 +68,27 @@ test('built pages publish valid branded cards and respect explicit overrides', a
 			throw new Error(`Fixture build failed\n${error.stdout}\n${error.stderr}`, { cause: error });
 		}
 		const dist = path.join(temporary, 'dist');
-		const home = metadata(await readFile(path.join(dist, 'index.html'), 'utf8'));
+		const homeHTML = await readFile(path.join(dist, 'index.html'), 'utf8');
+		const home = metadata(homeHTML);
+		assert.match(homeHTML, /<main\b[^>]*>[\s\S]*id="recent-articles"[\s\S]*<\/main>/);
 		assert.match(home.get('og:image'), /^https:\/\/guillaume\.id\/social\/home-[a-f0-9]+\.png$/);
 		assert.ok(home.get('og:image:alt').includes('Guillaume Moigneu'));
 		const description = home.get('description');
 		assert.ok(description?.trim());
 		assert.equal(home.get('og:description'), description);
 		assert.equal(home.get('twitter:description'), description);
+		const robots = await readFile(path.join(dist, 'robots.txt'), 'utf8');
+		assert.match(robots, /^User-agent: \*\nAllow: \/\n\nSitemap: https:\/\/guillaume\.id\/sitemap-index\.xml\n$/);
+		const sitemap = await readFile(path.join(dist, 'sitemap-index.xml'), 'utf8');
+		assert.match(sitemap, /<loc>https:\/\/guillaume\.id\/sitemap-0\.xml<\/loc>/);
+		const profileHTML = await readFile(path.join(dist, 'whoami/index.html'), 'utf8');
+		const profile = structuredData(profileHTML);
+		assert.equal(profile['@type'], 'ProfilePage');
+		assert.equal(profile.url, 'https://guillaume.id/whoami/');
+		assert.equal(profile.mainEntity['@type'], 'Person');
+		assert.equal(structuredData(homeHTML)['@id'], profile.mainEntity['@id']);
+		assert.equal(new URL(profile.mainEntity.image).origin, 'https://guillaume.id');
+		await sharp(path.join(dist, new URL(profile.mainEntity.image).pathname)).metadata();
 		const pages = ['index.html', 'blog/index.html', 'whoami/index.html', 'talks/index.html', 'publications/index.html'];
 		for (const entry of await readdir(path.join(dist, 'blog'), { withFileTypes: true })) {
 			if (entry.isDirectory()) pages.push(`blog/${entry.name}/index.html`);
@@ -91,7 +111,11 @@ test('built pages publish valid branded cards and respect explicit overrides', a
 			assert.equal(meta.get('og:image:type'), `image/${image.format}`, page);
 			if (meta.get('og:type') === 'article') {
 				assert.notEqual(imageURL.href, home.get('og:image'), page);
-				assert.ok(html.includes(`"image":"${imageURL.href}"`), `Article structured data must agree. ${page}`);
+				const article = structuredData(html);
+				assert.equal(article.image, imageURL.href, page);
+				assert.equal(article.author['@id'], profile.mainEntity['@id'], page);
+				assert.equal(article.author.url, profile.url, page);
+				assert.match(html, /<a href="\/whoami\/">Guillaume Moigneu<\/a>/, page);
 			} else {
 				assert.equal(imageURL.href, home.get('og:image'), page);
 			}

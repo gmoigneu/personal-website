@@ -10,7 +10,9 @@ import ArticleTile from '../components/ArticleTile.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Navigation from '../components/Navigation.astro';
+import StructuredData from '../components/StructuredData.astro';
 import { formatArticleDate } from '../lib/articles';
+import { AUTHOR_PROFILE_PATH, authorIdentity } from '../lib/author';
 import { articleSocialImage } from '../lib/social-images';
 import '../styles/articles.css';
 
@@ -24,36 +26,31 @@ const { title, description, summary, pubDate, updatedDate, heroImage, category, 
 const sections = headings.filter((heading) => heading.depth === 2);
 const showContents = sections.length >= 3;
 const socialImage = articleSocialImage(Astro.props);
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const site = Astro.site ?? Astro.url;
+const canonicalUrl = new URL(Astro.url.pathname, site).href;
+const author = authorIdentity(site);
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<BaseHead title={title} description={description} socialImage={socialImage} type="article" publishedTime={pubDate} modifiedTime={updatedDate} />
-		<script is:inline type="application/ld+json" set:html={JSON.stringify({
+		<StructuredData data={{
 			"@context": "https://schema.org",
 			"@type": "Article",
 			"headline": title,
 			"description": description,
-			"image": new URL(socialImage.src, Astro.site).toString(),
+			"image": new URL(socialImage.src, site).href,
 			"datePublished": pubDate.toISOString(),
 			"dateModified": (updatedDate ?? pubDate).toISOString(),
-			"author": {
-				"@type": "Person",
-				"name": "Guillaume Moigneu",
-				"url": "https://guillaume.id"
-			},
-			"publisher": {
-				"@type": "Person",
-				"name": "Guillaume Moigneu",
-				"url": "https://guillaume.id"
-			},
+			"articleSection": category,
+			"author": author,
+			"publisher": author,
 			"mainEntityOfPage": {
 				"@type": "WebPage",
 				"@id": canonicalUrl
 			}
-		}).replaceAll('<', '\\u003c')} />
+		}} />
 	</head>
 	<body class="bg-[var(--color-background)] font-body min-h-full flex flex-col">
 		<Navigation currentPage="blog" />
@@ -71,7 +68,10 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 					<dl class="article-meta">
 						<div>
 							<dt>Author</dt>
-							<dd class="article-author"><Image src={portrait} width={34} height={34} fit="cover" alt="" /> Guillaume Moigneu</dd>
+							<dd class="article-author">
+								<Image src={portrait} width={34} height={34} fit="cover" alt="" />
+								<a href={AUTHOR_PROFILE_PATH}>{author.name}</a>
+							</dd>
 						</div>
 						{category && <div><dt>Category</dt><dd>{category}</dd></div>}
 						<div><dt>Published</dt><dd><time datetime={pubDate.toISOString()}>{formatArticleDate(pubDate)}</time></dd></div>
