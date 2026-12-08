@@ -28,7 +28,7 @@ const recentPubs = publications.filter(pub => !pub.data.featured);
 				<!-- Page Header -->
 				<header class="flex flex-col gap-4">
 					<h1 class="font-display text-[36px] sm:text-[44px] md:text-[56px] italic tracking-[-1px] sm:tracking-[-1.2px] md:tracking-[-1.5px] text-[var(--color-text-primary)]">Publications</h1>
-					<p class="font-body text-[18px] leading-[1.5] text-[var(--color-text-secondary)]">Technical articles and thought leadership pieces published across leading platforms</p>
+					<p class="font-display text-[22px] leading-[1.5] text-[var(--color-text-secondary)]">Technical articles and thought leadership pieces published across leading platforms</p>
 				</header>
 
 				<!-- Featured Section -->
@@ -48,7 +48,7 @@ const recentPubs = publications.filter(pub => !pub.data.featured);
 								<article class="flex flex-col gap-4 bg-[#F5F2ED] p-8">
 									<span class="font-body text-[11px] font-semibold tracking-[1.5px] text-[var(--color-text-muted)]">{pub.data.source.toUpperCase()}</span>
 									<h2 class="font-display text-[28px] font-semibold tracking-[-0.5px] leading-[1.2] text-[var(--color-text-primary)]">{pub.data.title}</h2>
-									<p class="font-body text-[16px] leading-[1.6] text-[var(--color-text-secondary)]">{pub.data.description}</p>
+									<p class="font-display text-[20px] leading-[1.6] text-[var(--color-text-secondary)]">{pub.data.description}</p>
 									<a href={pub.data.url} target="_blank" rel="noopener noreferrer" class="font-body text-[14px] font-medium text-[var(--color-text-primary)] hover:text-[var(--color-text-secondary)]">Read on {pub.data.source} &rarr;</a>
 								</article>
 							))}
@@ -74,7 +74,7 @@ const recentPubs = publications.filter(pub => !pub.data.featured);
 									<article class="flex flex-col gap-3 py-6">
 										<span class="font-body text-[12px] font-medium text-[var(--color-text-muted)]">{pub.data.source}</span>
 										<h3 class="font-display text-[20px] font-medium tracking-[-0.3px] text-[var(--color-text-primary)]">{pub.data.title}</h3>
-										<p class="font-body text-[15px] leading-[1.5] text-[var(--color-text-secondary)]">{pub.data.description}</p>
+										<p class="font-display text-[19px] leading-[1.5] text-[var(--color-text-secondary)]">{pub.data.description}</p>
 										<a href={pub.data.url} target="_blank" rel="noopener noreferrer" class="font-body text-[13px] font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]">Read Article &rarr;</a>
 									</article>
 									{index < recentPubs.length - 1 && (

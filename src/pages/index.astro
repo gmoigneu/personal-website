@@ -55,7 +55,7 @@ function formatDate(date: Date) {
 				<h1 class="font-display text-[36px] sm:text-[52px] md:text-[72px] italic font-normal tracking-[-1px] sm:tracking-[-1.5px] md:tracking-[-2px] text-[var(--color-text-primary)]">Guillaume Moigneu</h1>
 				<p class="font-display text-[24px] font-semibold text-[var(--color-text-primary)]">Developer, Speaker, Optimization freak.</p>
 				<p class="font-display text-[20px] text-[var(--color-text-secondary)]">Sustainability & AI enthusiast.</p>
-				<p class="font-body text-[16px] leading-[1.6] text-[var(--color-text-secondary)]">
+				<p class="font-display text-[20px] leading-[1.6] text-[var(--color-text-secondary)]">
 					I'm Guillaume Moigneu, alias G/, Field CTO at Upsun, a cloud applications platform dedicated to simplifying application deployment and operations. With a focus on AI and Sustainability, I strive to make running apps seamless for every developer.
 				</p>
 			</div>
@@ -84,7 +84,7 @@ function formatDate(date: Date) {
 							<a href={`/blog/${post.id}/`} class="block">
 								<h2 class="font-display text-[32px] font-semibold tracking-[-0.5px] text-[var(--color-text-primary)] hover:text-[var(--color-text-secondary)]">{post.data.title}</h2>
 							</a>
-							<p class="font-body text-[16px] leading-[1.5] text-[var(--color-text-secondary)] max-w-[680px]">{post.data.description}</p>
+							<p class="font-display text-[20px] leading-[1.5] text-[var(--color-text-secondary)] max-w-[680px]">{post.data.description}</p>
 						</article>
 						{index < posts.length - 1 && (
 							<div class="h-px bg-[var(--color-divider)]"></div>
@@ -121,7 +121,7 @@ function formatDate(date: Date) {
 							<a href={pub.data.url} target="_blank" rel="noopener noreferrer" class="block">
 								<h2 class="font-display text-[32px] font-semibold tracking-[-0.5px] text-[var(--color-text-primary)] hover:text-[var(--color-accent)]">{pub.data.title}</h2>
 							</a>
-							<p class="font-body text-[16px] leading-[1.5] text-[var(--color-text-secondary)] max-w-[680px]">{pub.data.description}</p>
+							<p class="font-display text-[20px] leading-[1.5] text-[var(--color-text-secondary)] max-w-[680px]">{pub.data.description}</p>
 						</article>
 						{index < publications.length - 1 && (
 							<div class="h-px bg-[var(--color-divider)]"></div>

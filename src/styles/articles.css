@@ -17,7 +17,7 @@
 .articles-intro h1 {
 	font-size: clamp(3.75rem, 10vw, 8rem);
 	line-height: 1;
-	letter-spacing: -0.055em;
+	letter-spacing: -0.035em;
 }
 
 .articles-intro h1 span {
@@ -26,18 +26,19 @@
 
 .articles-intro p,
 .article-hero-text p {
-	max-width: 42rem;
+	max-width: 45rem;
 	margin-block-start: 1.25rem;
 	color: var(--color-text-secondary);
-	font-size: clamp(1.05rem, 2vw, 1.3rem);
-	line-height: 1.6;
+	font-family: var(--font-display);
+	font-size: clamp(1.375rem, 2.4vw, 1.65rem);
+	line-height: 1.4;
 }
 
 .articles-index-meta,
 .article-card-meta,
 .article-card-footer,
 .article-meta dt {
-	font-family: "IBM Plex Mono", monospace;
+	font-family: var(--font-mono);
 	font-size: 0.75rem;
 	letter-spacing: 0.04em;
 }
@@ -60,6 +61,7 @@
 }
 
 .articles-index .article-grid {
+	grid-template-columns: minmax(0, 1fr);
 	grid-auto-rows: auto;
 }
 
@@ -130,20 +132,22 @@
 .article-card h3 {
 	font-size: clamp(1.5rem, 2.7vw, 2.1rem);
 	line-height: 1.12;
-	letter-spacing: -0.035em;
+	letter-spacing: -0.015em;
 }
 
 .article-card-featured h2 {
 	max-width: 18ch;
 	font-size: clamp(2.1rem, 5.2vw, 4.5rem);
-	letter-spacing: -0.055em;
+	letter-spacing: -0.025em;
 }
 
 .article-card-body p {
 	max-width: 58ch;
 	color: var(--color-text-secondary);
 	margin-block-start: 0.85rem;
-	line-height: 1.55;
+	font-family: var(--font-display);
+	font-size: 1.25rem;
+	line-height: 1.4;
 }
 
 .article-card-footer {
@@ -169,13 +173,14 @@
 	line-height: 1;
 }
 
-.article-card-featured .article-card-body,
-.article-hero {
+.article-card-featured .article-card-body {
 	display: grid;
 	gap: clamp(1.5rem, 5vw, 4rem);
 }
 
 .article-hero {
+	display: grid;
+	gap: clamp(1.5rem, 3vw, 2.5rem);
 	border-bottom: 1px solid var(--color-divider);
 	padding-block-end: clamp(1.5rem, 4vw, 3rem);
 }
@@ -198,10 +203,11 @@
 }
 
 .article-hero-text h1 {
-	max-width: 20ch;
-	font-size: clamp(2.6rem, 6.8vw, 6.15rem);
-	line-height: 1.03;
-	letter-spacing: -0.05em;
+	max-width: 24ch;
+	font-size: clamp(2.75rem, 7vw, 6rem);
+	line-height: 1;
+	letter-spacing: -0.025em;
+	text-wrap: balance;
 	overflow-wrap: anywhere;
 }
 
@@ -338,29 +344,13 @@
 }
 
 @media (min-width: 44rem) {
+	.articles-index .article-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
 	.article-card-featured .article-card-body {
 		grid-template-columns: minmax(0, 1fr) clamp(9rem, 21vw, 14rem);
 		align-items: center;
-	}
-
-	.article-hero {
-		grid-template-columns: minmax(8rem, 1fr) minmax(0, 4fr);
-		align-items: end;
-		row-gap: 2rem;
-	}
-
-	.article-hero-mark {
-		display: grid;
-		justify-content: stretch;
-	}
-
-	.article-hero-mark .article-tile {
-		width: 100%;
-		font-size: clamp(3.5rem, 8vw, 8rem);
-	}
-
-	.article-meta {
-		grid-column: 2;
 	}
 }
 
