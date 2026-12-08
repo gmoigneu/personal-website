@@ -83,6 +83,7 @@ test('built pages publish valid branded cards and respect explicit overrides', a
 		assert.match(sitemap, /<loc>https:\/\/guillaume\.id\/sitemap-0\.xml<\/loc>/);
 		const profileHTML = await readFile(path.join(dist, 'whoami/index.html'), 'utf8');
 		const profile = structuredData(profileHTML);
+		assert.equal(metadata(profileHTML).get('og:type'), 'profile');
 		assert.equal(profile['@type'], 'ProfilePage');
 		assert.equal(profile.url, 'https://guillaume.id/whoami/');
 		assert.equal(profile.mainEntity['@type'], 'Person');
@@ -115,6 +116,7 @@ test('built pages publish valid branded cards and respect explicit overrides', a
 				assert.equal(article.image, imageURL.href, page);
 				assert.equal(article.author['@id'], profile.mainEntity['@id'], page);
 				assert.equal(article.author.url, profile.url, page);
+				assert.equal(meta.get('article:author'), profile.url, page);
 				assert.match(html, /<a href="\/whoami\/">Guillaume Moigneu<\/a>/, page);
 			} else {
 				assert.equal(imageURL.href, home.get('og:image'), page);

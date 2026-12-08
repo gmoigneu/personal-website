@@ -4,12 +4,13 @@
 import '../styles/global.css';
 import { defaultSocialImage, type SocialImage } from '../lib/social-images';
 import { SITE_TITLE } from '../consts';
+import { AUTHOR_PROFILE_PATH } from '../lib/author';
 
 interface Props {
 	title: string;
 	description: string;
 	socialImage?: SocialImage;
-	type?: 'website' | 'article';
+	type?: 'website' | 'article' | 'profile';
 	publishedTime?: Date;
 	modifiedTime?: Date;
 }
@@ -66,7 +67,7 @@ const socialImageURL = new URL(socialImage.src, Astro.site);
 	<meta property="article:modified_time" content={modifiedTime.toISOString()} />
 )}
 {type === 'article' && (
-	<meta property="article:author" content="Guillaume Moigneu" />
+	<meta property="article:author" content={new URL(AUTHOR_PROFILE_PATH, canonicalURL)} />
 )}
 
 <!-- Twitter -->
