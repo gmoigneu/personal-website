@@ -1,13 +1,14 @@
 ---
+import { getCollection } from 'astro:content';
+import ArticleCard from '../components/ArticleCard.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Navigation from '../components/Navigation.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-import { getCollection } from 'astro:content';
+import { newestFirst } from '../lib/articles';
+import '../styles/articles.css';
 
-const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-).slice(0, 4);
+const posts = newestFirst(await getCollection('blog')).slice(0, 4);
 
 const publications = (await getCollection('publications')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -64,33 +65,14 @@ function formatDate(date: Date) {
 		<!-- Divider -->
 		<div class="h-px bg-[var(--color-divider)]"></div>
 
-		<!-- Articles Section -->
-		<section class="px-4 sm:px-8 md:px-16 pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-14 md:pb-16 flex flex-col gap-8 flex-1">
-			<!-- Section Header -->
+		<section class="article-wrap pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-14 md:pb-16 flex flex-col gap-8" aria-labelledby="recent-articles">
 			<div class="flex items-end justify-between pt-4">
-				<span class="font-body text-[11px] font-bold tracking-[2px] text-[var(--color-text-primary)]">RECENT ARTICLES</span>
-				<a href="/blog" class="font-body text-[12px] text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]">View all &rarr;</a>
+				<h2 id="recent-articles" class="font-body text-[11px] font-bold tracking-[2px] text-[var(--color-text-primary)] uppercase">Recent articles</h2>
+				<a href="/blog/" class="font-body text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--color-link)]" aria-label="View all articles">View all &rarr;</a>
 			</div>
 
-			<!-- Section Divider -->
-			<div class="h-px bg-[var(--color-divider)]"></div>
-
-			<!-- Articles List -->
-			<div class="flex flex-col">
-				{posts.map((post, index) => (
-					<>
-						<article class="py-8 flex flex-col gap-4">
-							<time class="font-mono text-[12px] tracking-[0.5px] text-[var(--color-text-muted)]">{formatDate(post.data.pubDate)}</time>
-							<a href={`/blog/${post.id}/`} class="block">
-								<h2 class="font-display text-[32px] font-semibold tracking-[-0.5px] text-[var(--color-text-primary)] hover:text-[var(--color-text-secondary)]">{post.data.title}</h2>
-							</a>
-							<p class="font-body text-[16px] leading-[1.5] text-[var(--color-text-secondary)] max-w-[680px]">{post.data.description}</p>
-						</article>
-						{index < posts.length - 1 && (
-							<div class="h-px bg-[var(--color-divider)]"></div>
-						)}
-					</>
-				))}
+			<div class="article-grid article-grid--two-columns">
+				{posts.map((post) => <ArticleCard post={post} headingLevel={3} />)}
 			</div>
 		</section>
 

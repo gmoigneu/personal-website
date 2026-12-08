@@ -31,7 +31,7 @@ const description = 'Writing on software delivery, developer tools, and working 
 			{posts.length === 0 ? (
 				<p>No articles yet.</p>
 			) : (
-				<div class="article-grid">
+				<div class="article-grid article-grid--two-columns">
 					{posts.map((post, index) => <ArticleCard post={post} featured={index === 0} />)}
 				</div>
 			)}
