@@ -107,13 +107,25 @@ test('built pages publish valid branded cards and respect explicit overrides', a
 			assert.ok(publishedHTML.includes(`id="${anchor}"`), `Published heading anchor stays stable: ${anchor}`);
 			assert.ok(publishedHTML.includes(`href="#${anchor}"`), `Section navigation uses the stable anchor: ${anchor}`);
 		}
+		const migratedPath = '/blog/earn-automatic-approval/';
+		const migratedHTML = await readFile(path.join(dist, migratedPath, 'index.html'), 'utf8');
+		assert.equal(metadata(migratedHTML).get('article:published_time'), '2026-12-04T00:00:00.000Z');
+		const diagrams = [...migratedHTML.matchAll(/<img[^>]*src="(\/articles\/earn-automatic-approval\/[^"/]+\.svg)"[^>]*>/g)];
+		assert.equal(diagrams.length, 7);
+		for (const [image, src] of diagrams) {
+			assert.match(image, /\balt="[^"]+"/);
+			assert.match(await readFile(path.join(dist, src), 'utf8'), /<svg\b/);
+		}
+		for (const file of ['rss.xml', 'sitemap-0.xml']) {
+			assert.ok((await readFile(path.join(dist, file), 'utf8')).includes(`https://guillaume.id${migratedPath}`), file);
+		}
 		const overrideHTML = await readFile(path.join(dist, 'blog/social-override-check/index.html'), 'utf8');
 		const override = metadata(overrideHTML);
 		assert.match(override.get('og:image'), /social-override/);
 		assert.equal(override.get('og:image:alt'), 'A red test card');
-		assert.match(overrideHTML, /<img[^>]*portrait/);
+		assert.match(overrideHTML, /<img[^>]*class="article-cover"/);
 		const heroHTML = await readFile(path.join(dist, 'blog/social-hero-check/index.html'), 'utf8');
-		assert.match(heroHTML, /<img[^>]*portrait/);
+		assert.match(heroHTML, /<img[^>]*class="article-cover"/);
 		assert.match(metadata(heroHTML).get('og:image'), /\/social\/article-/);
 		const shorter = metadata(await readFile(path.join(dist, 'blog/social-title-check/index.html'), 'utf8'));
 		assert.equal(shorter.get('og:title'), 'A long article title that remains the page title');

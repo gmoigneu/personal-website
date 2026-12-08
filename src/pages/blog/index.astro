@@ -1,78 +1,41 @@
 ---
 import { getCollection } from 'astro:content';
+import ArticleCard from '../../components/ArticleCard.astro';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Navigation from '../../components/Navigation.astro';
 import { SITE_TITLE } from '../../consts';
+import { newestFirst } from '../../lib/articles';
+import '../../styles/articles.css';
 
-const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
-
-// Group posts by year
-const postsByYear = posts.reduce((acc, post) => {
-	const year = post.data.pubDate.getFullYear();
-	if (!acc[year]) {
-		acc[year] = [];
-	}
-	acc[year].push(post);
-	return acc;
-}, {} as Record<number, typeof posts>);
-
-// Get sorted years (descending)
-const years = Object.keys(postsByYear).map(Number).sort((a, b) => b - a);
-
-function formatShortDate(date: Date) {
-	return date.toLocaleDateString('en-US', {
-		month: 'short',
-		day: '2-digit'
-	});
-}
+const posts = newestFirst(await getCollection('blog'));
+const description = 'Writing on software delivery, developer tools, and working with AI.';
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={`All Articles - ${SITE_TITLE}`} description="A complete archive of thoughts, explorations, and technical deep-dives" />
+		<BaseHead title={`Articles - ${SITE_TITLE}`} description={description} />
 	</head>
 	<body class="bg-[var(--color-background)] font-body min-h-full flex flex-col">
 		<Navigation currentPage="blog" />
-
-		<!-- Content Container -->
-		<main class="flex-1 flex flex-col px-4 sm:px-8 md:px-16 py-8 sm:py-12 md:py-16">
-			<div class="max-w-[880px] flex flex-col gap-8 sm:gap-12 md:gap-16">
-				<!-- Page Header -->
-				<header class="flex flex-col gap-4">
-					<h1 class="font-display text-[36px] sm:text-[44px] md:text-[56px] italic tracking-[-1px] sm:tracking-[-1.2px] md:tracking-[-1.5px] text-[var(--color-text-primary)]">All Articles</h1>
-					<p class="font-body text-[18px] leading-[1.5] text-[var(--color-text-secondary)]">A complete archive of thoughts, explorations, and technical deep-dives</p>
-				</header>
-
-				<!-- Year Sections -->
-				{years.map((year) => (
-					<section class="flex flex-col gap-6">
-						<!-- Year Header -->
-						<div class="flex items-center gap-4 pt-4">
-							<h2 class="font-display text-[36px] font-semibold tracking-[-0.5px] text-[var(--color-text-primary)]">{year}</h2>
-							<span class="font-body text-[14px] text-[var(--color-text-muted)]">{postsByYear[year].length} {postsByYear[year].length === 1 ? 'article' : 'articles'}</span>
-						</div>
-
-						<!-- Divider -->
-						<div class="h-px bg-[var(--color-divider)]"></div>
-
-						<!-- Articles List -->
-						<div class="flex flex-col">
-							{postsByYear[year].map((post) => (
-								<a href={`/blog/${post.id}/`} class="flex flex-col items-start gap-2 py-4 group sm:flex-row sm:items-center sm:gap-8">
-									<time class="font-mono text-[13px] text-[var(--color-text-muted)] shrink-0 sm:w-16">{formatShortDate(post.data.pubDate)}</time>
-									<h3 class="font-display text-[18px] font-medium tracking-[-0.2px] text-[var(--color-text-primary)] group-hover:text-[var(--color-text-secondary)]">{post.data.title}</h3>
-								</a>
-							))}
-						</div>
-					</section>
-				))}
+		<main class="article-wrap articles-index">
+			<header class="articles-intro">
+				<h1 class="font-display">Articles<span aria-hidden="true">.</span></h1>
+				<p>{description}</p>
+			</header>
+			<div class="articles-index-meta">
+				<span>{posts.length} {posts.length === 1 ? 'article' : 'articles'}</span>
+				{posts.length > 1 && <span>Newest first</span>}
 			</div>
+			{posts.length === 0 ? (
+				<p>No articles yet.</p>
+			) : (
+				<div class="article-grid">
+					{posts.map((post, index) => <ArticleCard post={post} featured={index === 0} />)}
+				</div>
+			)}
 		</main>
-
 		<Footer />
 	</body>
 </html>

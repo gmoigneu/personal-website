@@ -11,6 +11,8 @@ const blog = defineCollection({
 			title: z.string(),
 			description: z.string(),
 			summary: z.string().optional(),
+			category: z.string().trim().min(1).optional(),
+			mark: z.string().trim().min(1).max(4).optional(),
 			socialTitle: z.string().trim().min(1).max(180).optional(),
 			socialImage: z.object({
 				src: z.preprocess((value, ctx) => {

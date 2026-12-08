@@ -1,0 +1,23 @@
+---
+interface Props {
+	url: string;
+}
+
+const { url } = Astro.props;
+---
+
+<div data-article-share={url} hidden>
+	<dt>Share</dt>
+	<dd data-share-control></dd>
+</div>
+
+<script>
+	const share = document.querySelector<HTMLElement>('[data-article-share]');
+	const control = share?.querySelector<HTMLElement>('[data-share-control]');
+	const url = share?.dataset.articleShare;
+	if (share && control && url && typeof navigator.clipboard?.writeText === 'function') {
+		const { mountArticleShare } = await import('../lib/article-share');
+		mountArticleShare(control, url);
+		share.hidden = false;
+	}
+</script>

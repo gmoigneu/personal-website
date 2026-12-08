@@ -1,0 +1,9 @@
+---
+interface Props {
+	mark?: string;
+}
+
+const { mark = '✳' } = Astro.props;
+---
+
+<span class="article-tile" aria-hidden="true">{mark}</span>
