@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import satori, { type Font } from 'satori';
 import sharp from 'sharp';
+import { HOME_SOCIAL_TAGLINE } from '../consts';
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -69,7 +70,7 @@ async function homepage(fonts: Font[]) {
 		element('div', {
 			style: { display: 'block', position: 'absolute', left: 67, top: 399,
 				width: 580, fontSize: 33, lineHeight: 1.36, letterSpacing: -0.5, whiteSpace: 'pre-wrap' },
-		}, 'How people and teams\nput AI to work.'),
+		}, HOME_SOCIAL_TAGLINE),
 		element('img', {
 			src: await portrait(), width: 380, height: 494,
 			style: { display: 'flex', position: 'absolute', left: 756, top: 64, objectFit: 'cover', objectPosition: '50% 50%' },

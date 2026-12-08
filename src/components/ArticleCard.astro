@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { articlePath, formatArticleDate, readingMinutes } from '../lib/articles';
+import ArticleTile from './ArticleTile.astro';
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+	featured?: boolean;
+	headingLevel?: 2 | 3;
+}
+
+const { post, featured = false, headingLevel = 2 } = Astro.props;
+const { title, description, pubDate, category, mark } = post.data;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+---
+
+<article class:list={['article-card', { 'article-card-featured': featured }]}>
+	<a class="article-card-link" href={articlePath(post.id)} aria-label={title}>
+		<div class="article-card-meta">
+			{category && <span class="article-card-category">{category}</span>}
+			<time datetime={pubDate.toISOString()}>{formatArticleDate(pubDate, 'short')}</time>
+		</div>
+		<div class="article-card-body">
+			<div>
+				<Heading class="font-display">{title}</Heading>
+				<p>{description}</p>
+			</div>
+			{featured && <ArticleTile mark={mark} />}
+		</div>
+		<div class="article-card-footer">
+			<span>{readingMinutes(post.body)} min read</span>
+			<span aria-hidden="true">↗</span>
+		</div>
+	</a>
+</article>

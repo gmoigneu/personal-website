@@ -49,7 +49,7 @@ Blog posts live in `src/content/blog/` as Markdown or MDX files. The schema is d
 
 Global styles in [src/styles/global.css](src/styles/global.css). Component-scoped styles use `<style>` blocks within `.astro` files.
 
-Articles use a 660 px reading column, 20 px desktop and 18 px mobile body text, and 1.7 line spacing. Figures may extend to 900 px. Main headings use Playfair Display; smaller headings use Inter. Article links use `--color-link` for sufficient contrast on the off-white background.
+Articles use a 660 px reading column. Figures may extend to 900 px. Use Instrument Serif for headings, Geist for reading copy and interface text, and Geist Mono for dates, metadata labels, and code. `src/styles/global.css` bundles the web fonts with Fontsource. Article links use `--color-link` for sufficient contrast on the off-white background.
 
 The blog route passes rendered headings to the layout. Articles with at least three level-two headings get section navigation. Keep heading anchors stable when editing published articles. Optional summaries should state the argument before the reader starts the full text.
 

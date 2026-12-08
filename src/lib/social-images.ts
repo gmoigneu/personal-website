@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { ImageMetadata } from 'astro';
-import { SITE_TITLE } from '../consts';
+import { HOME_SOCIAL_TAGLINE, SITE_TITLE } from '../consts';
 
 export interface SocialImage {
 	src: string;
@@ -14,14 +14,16 @@ export interface SocialImage {
 const CARD_VERSION = '1';
 
 export function generatedSocialImage(title: string, kind: 'home' | 'article'): SocialImage {
-	const hash = createHash('sha256').update(`${CARD_VERSION}\0${kind}\0${title}`).digest('hex').slice(0, 16);
+	const hash = createHash('sha256').update(`${CARD_VERSION}\0${kind}\0${title}`);
+	if (kind === 'home') hash.update(`\0${HOME_SOCIAL_TAGLINE}`);
+	const id = hash.digest('hex').slice(0, 16);
 	return {
-		src: `/social/${kind}-${hash}.png`,
+		src: `/social/${kind}-${id}.png`,
 		width: 1200,
 		height: 630,
 		type: 'image/png',
 		alt: kind === 'home'
-			? 'Guillaume Moigneu speaking, beside the words How people and teams put AI to work.'
+			? `Guillaume Moigneu speaking, beside the words ${HOME_SOCIAL_TAGLINE}`
 			: `${title}. An article by Guillaume Moigneu on guillaume.id.`,
 	};
 }

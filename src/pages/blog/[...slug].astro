@@ -1,27 +1,24 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
+import { readingMinutes, relatedArticles } from '../../lib/articles';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
 	return posts.map((post) => ({
 		params: { slug: post.id },
-		props: post,
+		props: { post, related: relatedArticles(post, posts) },
 	}));
 }
-type Props = CollectionEntry<'blog'>;
+interface Props {
+	post: CollectionEntry<'blog'>;
+	related: CollectionEntry<'blog'>[];
+}
 
-const post = Astro.props;
+const { post, related } = Astro.props;
 const { Content, headings } = await render(post);
-// Exclude image descriptions and MDX component attributes from the estimate.
-const text = (post.body ?? '')
-	.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-	.replace(/<FactoryDiagram\b[\s\S]*?\/>/g, '')
-	.replace(/^import .*;?$/gm, '')
-	.trim();
-const readingMinutes = Math.max(1, Math.ceil(text.split(/\s+/).length / 200));
 ---
 
-<BlogPost {...post.data} readingMinutes={readingMinutes} headings={headings}>
+<BlogPost {...post.data} readingMinutes={readingMinutes(post.body)} headings={headings} related={related}>
 	<Content />
 </BlogPost>

@@ -1,13 +1,14 @@
 ---
+import { getCollection } from 'astro:content';
+import ArticleCard from '../components/ArticleCard.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Navigation from '../components/Navigation.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-import { getCollection } from 'astro:content';
+import { newestFirst } from '../lib/articles';
+import '../styles/articles.css';
 
-const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-).slice(0, 4);
+const posts = newestFirst(await getCollection('blog')).slice(0, 4);
 
 const publications = (await getCollection('publications')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -31,6 +32,7 @@ function formatDate(date: Date) {
 			"@type": "Person",
 			"name": "Guillaume Moigneu",
 			"alternateName": "G/",
+			"description": SITE_DESCRIPTION,
 			"url": "https://guillaume.id",
 			"jobTitle": "Field CTO",
 			"worksFor": {
@@ -43,7 +45,7 @@ function formatDate(date: Date) {
 				"https://linkedin.com/in/guillaumemoigneu",
 				"https://bsky.app/profile/nls.io"
 			],
-			"knowsAbout": ["AI", "Cloud Computing", "Sustainability", "Software Development"]
+			"knowsAbout": ["AI Agents", "Product Development", "Software Engineering", "Cloud Computing", "Sustainability"]
 		})} />
 	</head>
 	<body class="bg-[var(--color-background)] font-body min-h-full flex flex-col">
@@ -53,44 +55,24 @@ function formatDate(date: Date) {
 		<section class="px-4 sm:px-8 md:px-16 pt-8 sm:pt-12 md:pt-16 pb-8 sm:pb-10 md:pb-12">
 			<div class="max-w-[760px] flex flex-col gap-6">
 				<h1 class="font-display text-[36px] sm:text-[52px] md:text-[72px] italic font-normal tracking-[-1px] sm:tracking-[-1.5px] md:tracking-[-2px] text-[var(--color-text-primary)]">Guillaume Moigneu</h1>
-				<p class="font-display text-[24px] font-semibold text-[var(--color-text-primary)]">Developer, Speaker, Optimization freak.</p>
-				<p class="font-display text-[20px] text-[var(--color-text-secondary)]">Sustainability & AI enthusiast.</p>
-				<p class="font-body text-[16px] leading-[1.6] text-[var(--color-text-secondary)]">
-					I'm Guillaume Moigneu, alias G/, Field CTO at Upsun, a cloud applications platform dedicated to simplifying application deployment and operations. With a focus on AI and Sustainability, I strive to make running apps seamless for every developer.
+				<p class="font-body text-[18px] leading-[1.6] text-[var(--color-text-secondary)]">
+					I’m obsessed with how AI agents are changing who does what at work, starting with product and engineering teams. I write about my experiments with agentic software factories and workflows that help engineers build and ship software faster.
 				</p>
+				<p class="font-body text-[16px] text-[var(--color-text-secondary)]">Field CTO at Upsun.</p>
 			</div>
 		</section>
 
 		<!-- Divider -->
 		<div class="h-px bg-[var(--color-divider)]"></div>
 
-		<!-- Articles Section -->
-		<section class="px-4 sm:px-8 md:px-16 pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-14 md:pb-16 flex flex-col gap-8 flex-1">
-			<!-- Section Header -->
+		<section class="home-articles mx-4 sm:mx-8 md:mx-16 max-w-[76rem] pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-14 md:pb-16 flex flex-1 flex-col gap-8" aria-labelledby="recent-articles">
 			<div class="flex items-end justify-between pt-4">
-				<span class="font-body text-[11px] font-bold tracking-[2px] text-[var(--color-text-primary)]">RECENT ARTICLES</span>
-				<a href="/blog" class="font-body text-[12px] text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]">View all &rarr;</a>
+				<h2 id="recent-articles" class="font-body text-[11px] font-bold tracking-[2px] text-[var(--color-text-primary)] uppercase">Recent articles</h2>
+				<a href="/blog/" class="font-body text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--color-link)]" aria-label="View all articles">View all &rarr;</a>
 			</div>
 
-			<!-- Section Divider -->
-			<div class="h-px bg-[var(--color-divider)]"></div>
-
-			<!-- Articles List -->
-			<div class="flex flex-col">
-				{posts.map((post, index) => (
-					<>
-						<article class="py-8 flex flex-col gap-4">
-							<time class="font-mono text-[12px] tracking-[0.5px] text-[var(--color-text-muted)]">{formatDate(post.data.pubDate)}</time>
-							<a href={`/blog/${post.id}/`} class="block">
-								<h2 class="font-display text-[32px] font-semibold tracking-[-0.5px] text-[var(--color-text-primary)] hover:text-[var(--color-text-secondary)]">{post.data.title}</h2>
-							</a>
-							<p class="font-body text-[16px] leading-[1.5] text-[var(--color-text-secondary)] max-w-[680px]">{post.data.description}</p>
-						</article>
-						{index < posts.length - 1 && (
-							<div class="h-px bg-[var(--color-divider)]"></div>
-						)}
-					</>
-				))}
+			<div class="article-grid article-grid--two-columns">
+				{posts.map((post) => <ArticleCard post={post} headingLevel={3} />)}
 			</div>
 		</section>
 
