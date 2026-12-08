@@ -65,6 +65,10 @@ test('built pages publish valid branded cards and respect explicit overrides', a
 		const home = metadata(await readFile(path.join(dist, 'index.html'), 'utf8'));
 		assert.match(home.get('og:image'), /^https:\/\/guillaume\.id\/social\/home-[a-f0-9]+\.png$/);
 		assert.ok(home.get('og:image:alt').includes('Guillaume Moigneu'));
+		const description = home.get('description');
+		assert.ok(description?.trim());
+		assert.equal(home.get('og:description'), description);
+		assert.equal(home.get('twitter:description'), description);
 		const pages = ['index.html', 'blog/index.html', 'whoami/index.html', 'talks/index.html', 'publications/index.html'];
 		for (const entry of await readdir(path.join(dist, 'blog'), { withFileTypes: true })) {
 			if (entry.isDirectory()) pages.push(`blog/${entry.name}/index.html`);

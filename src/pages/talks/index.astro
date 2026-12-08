@@ -6,6 +6,7 @@ import Footer from '../../components/Footer.astro';
 import Navigation from '../../components/Navigation.astro';
 import { SITE_TITLE } from '../../consts';
 
+const description = 'Talks and live demos on AI agents, software delivery, and cloud sustainability.';
 const talks = (await getCollection('talks')).sort(
 	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
@@ -39,7 +40,7 @@ function formatDate(date: Date) {
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={`Speaking Engagements - ${SITE_TITLE}`} description="Sharing knowledge on AI, sustainability, and modern development practices at conferences worldwide" />
+		<BaseHead title={`Speaking Engagements - ${SITE_TITLE}`} description={description} />
 	</head>
 	<body class="bg-[var(--color-background)] font-body min-h-full flex flex-col">
 		<Navigation currentPage="talks" />
@@ -50,7 +51,7 @@ function formatDate(date: Date) {
 				<!-- Page Header -->
 				<header class="flex flex-col gap-4">
 					<h1 class="font-display text-[36px] sm:text-[44px] md:text-[56px] italic tracking-[-1px] sm:tracking-[-1.2px] md:tracking-[-1.5px] text-[var(--color-text-primary)]">Speaking Engagements</h1>
-					<p class="font-body text-[18px] leading-[1.5] text-[var(--color-text-secondary)]">Sharing knowledge on AI, sustainability, and modern development practices at conferences worldwide</p>
+					<p class="font-body text-[18px] leading-[1.5] text-[var(--color-text-secondary)]">{description}</p>
 				</header>
 
 				<!-- Upcoming Talks Section -->
