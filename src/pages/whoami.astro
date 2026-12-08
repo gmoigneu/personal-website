@@ -3,14 +3,25 @@ import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Navigation from '../components/Navigation.astro';
+import StructuredData from '../components/StructuredData.astro';
 import { SITE_TITLE } from '../consts';
 import portraitImage from '../assets/portrait.jpg';
+import { authorProfile } from '../lib/author';
+
+const site = Astro.site ?? Astro.url;
+const profile = authorProfile(site);
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={`About - ${SITE_TITLE}`} description="Field CTO at Upsun. I experiment with AI agents and how they change the work of product and engineering teams." />
+		<BaseHead title={`About - ${SITE_TITLE}`} description="Field CTO at Upsun. I experiment with AI agents and how they change the work of product and engineering teams." type="profile" />
+		<StructuredData data={{
+			'@context': 'https://schema.org',
+			'@type': 'ProfilePage',
+			url: profile.url,
+			mainEntity: { ...profile, image: new URL(portraitImage.src, site).href },
+		}} />
 	</head>
 	<body class="bg-[var(--color-background)] font-body min-h-full flex flex-col">
 		<Navigation currentPage="whoami" />
@@ -21,7 +32,7 @@ import portraitImage from '../assets/portrait.jpg';
 				<!-- Hero Section with Image -->
 				<section class="flex flex-col sm:flex-row gap-8 sm:gap-12 md:gap-16 items-start">
 					<div class="flex flex-col gap-6 flex-1">
-						<h1 class="font-display text-[36px] sm:text-[44px] md:text-[56px] italic tracking-[-1px] sm:tracking-[-1.2px] md:tracking-[-1.5px] text-[var(--color-text-primary)]">About</h1>
+						<h1 id="author" class="font-display text-[36px] sm:text-[44px] md:text-[56px] italic tracking-[-1px] sm:tracking-[-1.2px] md:tracking-[-1.5px] text-[var(--color-text-primary)]">About</h1>
 						<p class="font-body text-[18px] leading-[1.6] text-[var(--color-text-secondary)]">
 							I’m Guillaume Moigneu, also known as G/. I work on how AI agents change the way product and engineering teams build software. I’m Field CTO at <a href="https://upsun.com" class="underline hover:text-[var(--color-text-primary)]">Upsun</a>, based in Texas and originally from France.
 						</p>

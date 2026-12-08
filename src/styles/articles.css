@@ -263,6 +263,12 @@
 	border-radius: 50%;
 }
 
+.article-author a {
+	color: var(--color-link);
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+}
+
 [data-article-share] {
 	min-width: 4.5rem;
 }
