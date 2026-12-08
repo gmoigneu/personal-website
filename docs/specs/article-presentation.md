@@ -4,7 +4,7 @@
 
 - `/blog/` shows every article, newest first. The first card spans the grid. The archive uses at most two cards per row and drops to one column on narrow screens. Cards show the title, description, publication date, and estimated reading time.
 - Article pages place the back link and typographic tile above the title, then show the description or summary, author, publication date, and estimated reading time. Articles with at least three level-two headings have section links in a desktop sidebar and a disclosure on narrow screens. Related articles favor the same category when available.
-- The site uses the NoSlopFactory web fonts. Instrument Serif sets headings and reading copy, Geist sets interface text, and Geist Mono sets dates, metadata labels, and code.
+- Instrument Serif sets headings. Geist sets reading copy and interface text. Geist Mono sets dates, metadata labels, and code. Article prose uses 19–20 px text with 1.6 line spacing, following the [Claude article reference](https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards).
 - Existing article URLs, heading IDs, Markdown and MDX rendering, social preview cards, `/rss.xml`, and sitemap remain compatible with the current site.
 - “How a software factory earns automatic approval” has its own page at `/blog/earn-automatic-approval/`. Preserve the source prose, original publication date, section anchors, and seven SVGs with their alt text.
 - The article and its navigation work with JavaScript disabled. When the Clipboard API is available, the share control copies the canonical URL and reports success or failure.
