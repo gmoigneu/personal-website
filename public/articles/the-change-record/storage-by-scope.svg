@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="277" viewBox="0 0 880 277" role="img" aria-labelledby="title description">
+  <title id="title">Choose storage for the way teams work</title>
+  <desc id="description">A file can suit one repo. A sidecar repo can hold a shared record across several repos. A delivery service can coordinate concurrent decisions. Git metadata can link commits to any of these.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#14665c"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #183041; }
+    .title { font-size: 32px; font-weight: 720; }
+    .label { font-size: 20px; font-weight: 690; }
+    .detail { font-size: 18px; fill: #42586a; }
+    .small { font-size: 16px; fill: #245c55; }
+    .mono { font-family: ui-monospace, Menlo, monospace; font-size: 17px; fill: #245c55; }
+  </style>
+  <rect x="1" y="1" width="878" height="275" rx="24" fill="#f3f7fa" stroke="#c7d5df" stroke-width="2"/>
+  <text class="title" x="36" y="49" text-anchor="start">Choose storage for the way teams work</text>
+  
+  <rect x="36" y="99" width="238" height="108" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="155.0" y="130" text-anchor="middle">One repo</text><text class="detail" x="155.0" y="157" text-anchor="middle">A file beside the code</text><text class="detail" x="155.0" y="181" text-anchor="middle">and tests</text><rect x="321" y="99" width="238" height="108" rx="12" fill="#def2ed" stroke="#408679" stroke-width="1.5"/><text class="label" x="440.0" y="130" text-anchor="middle">Several repos</text><text class="detail" x="440.0" y="157" text-anchor="middle">One shared record</text><text class="detail" x="440.0" y="181" text-anchor="middle">in a sidecar repo</text><rect x="606" y="99" width="238" height="108" rx="12" fill="#e8effa" stroke="#7f9cbb" stroke-width="1.5"/><text class="label" x="725.0" y="130" text-anchor="middle">Concurrent decisions</text><text class="detail" x="725.0" y="157" text-anchor="middle">A service for current state</text><text class="detail" x="725.0" y="181" text-anchor="middle">and release history</text><text class="detail" x="36" y="246" text-anchor="start">Git metadata can point from any commit back to its change record.</text>
+</svg>

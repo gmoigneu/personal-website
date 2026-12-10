@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="339" viewBox="0 0 880 339" role="img" aria-labelledby="title description">
+  <title id="title">What a reviewer has to piece together</title>
+  <desc id="description">The issue states the goal, the pull request shows the diff, the agent session holds the reasons, and the test run shows what passed.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#14665c"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #183041; }
+    .title { font-size: 32px; font-weight: 720; }
+    .label { font-size: 20px; font-weight: 690; }
+    .detail { font-size: 18px; fill: #42586a; }
+    .small { font-size: 16px; fill: #245c55; }
+    .mono { font-family: ui-monospace, Menlo, monospace; font-size: 17px; fill: #245c55; }
+  </style>
+  <rect x="1" y="1" width="878" height="337" rx="24" fill="#f3f7fa" stroke="#c7d5df" stroke-width="2"/>
+  <text class="title" x="36" y="49" text-anchor="start">What a reviewer has to piece together</text>
+  
+  <rect x="36" y="96" width="184" height="80" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="128.0" y="127" text-anchor="middle">Issue</text><text class="detail" x="128.0" y="154" text-anchor="middle">What users need</text><rect x="244" y="96" width="184" height="80" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="336.0" y="127" text-anchor="middle">Pull request</text><text class="detail" x="336.0" y="154" text-anchor="middle">What changed</text><rect x="452" y="96" width="184" height="80" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="544.0" y="127" text-anchor="middle">Agent session</text><text class="detail" x="544.0" y="154" text-anchor="middle">Why it changed</text><rect x="660" y="96" width="184" height="80" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="752.0" y="127" text-anchor="middle">Test run</text><text class="detail" x="752.0" y="154" text-anchor="middle">What passed</text><path d="M128 176 V215" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M336 176 V215" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M544 176 V215" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M752 176 V215" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 215 H752" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="440" cy="215" r="4.5" fill="#14665c"/><path d="M440 215 V246" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/><rect x="219" y="252" width="442" height="56" rx="12" fill="#f9eddb" stroke="#b58348" stroke-width="1.5"/><text class="label" x="440.0" y="287.0" text-anchor="middle">Reviewer pieces together the change</text>
+</svg>

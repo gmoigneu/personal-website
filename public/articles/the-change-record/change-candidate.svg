@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="404" viewBox="0 0 880 404" role="img" aria-labelledby="title description">
+  <title id="title">Three pull requests form one candidate</title>
+  <desc id="description">Application, API, and deployment pull requests each contribute an exact commit to revision 3 of change CHG-042. The review and tests cover that combination.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14665c"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #183041; }
+    .title { font-size: 34px; font-weight: 720; }
+    .label { font-size: 21px; font-weight: 690; }
+    .detail { font-size: 19px; fill: #42586a; }
+    .id { font-family: ui-monospace, Menlo, monospace; font-size: 18px; fill: #245c55; }
+  </style>
+  <rect x="1" y="1" width="878" height="402" rx="24" fill="#f3f7fa" stroke="#c7d5df" stroke-width="2"/>
+  <text class="title" x="36" y="53">Three pull requests form one candidate</text>
+  <text class="detail" x="36" y="83">The candidate pins the exact versions under review.</text>
+
+  <g fill="#fff" stroke="#bdcedb" stroke-width="1.5">
+    <rect x="36" y="111" width="288" height="73" rx="12"/>
+    <rect x="36" y="197" width="288" height="73" rx="12"/>
+    <rect x="36" y="283" width="288" height="73" rx="12"/>
+  </g>
+  <text class="label" x="55" y="141">Application PR</text>
+  <text class="id" x="55" y="166">commit 14e81bd</text>
+  <text class="label" x="55" y="227">API PR</text>
+  <text class="id" x="55" y="252">commit 97c32fa</text>
+  <text class="label" x="55" y="313">Deployment PR</text>
+  <text class="id" x="55" y="338">commit b9a62f0</text>
+
+  <g fill="none" stroke="#14665c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M324 148 H382 V319 H324"/>
+    <path d="M324 234 H442" marker-end="url(#arrow)"/>
+    <path d="M646 279 V308" marker-end="url(#arrow)"/>
+  </g>
+  <circle cx="382" cy="234" r="5" fill="#14665c"/>
+  <rect x="448" y="135" width="396" height="144" rx="14" fill="#def2ed" stroke="#408679" stroke-width="2"/>
+  <text class="label" x="472" y="173">Candidate revision 3</text>
+  <text class="id" x="472" y="204">CHG-042</text>
+  <text class="detail" x="472" y="240">Exact commits, builds, and settings</text>
+  <rect x="448" y="314" width="396" height="55" rx="12" fill="#fff" stroke="#408679" stroke-width="1.5"/>
+  <text class="label" x="646" y="349" text-anchor="middle">Review and test this set together</text>
+</svg>

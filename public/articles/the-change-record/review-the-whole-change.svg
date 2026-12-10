@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="278" viewBox="0 0 880 278" role="img" aria-labelledby="title description">
+  <title id="title">Recheck what a revision changes</title>
+  <desc id="description">Revision 4 keeps the screen build and changes the API build. Rerun tests that use the API. Independent screen test results can carry forward when their inputs match.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#14665c"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #183041; }
+    .title { font-size: 32px; font-weight: 720; }
+    .label { font-size: 20px; font-weight: 690; }
+    .detail { font-size: 18px; fill: #42586a; }
+    .small { font-size: 16px; fill: #245c55; }
+    .mono { font-family: ui-monospace, Menlo, monospace; font-size: 17px; fill: #245c55; }
+  </style>
+  <rect x="1" y="1" width="878" height="276" rx="24" fill="#f3f7fa" stroke="#c7d5df" stroke-width="2"/>
+  <text class="title" x="36" y="49" text-anchor="start">Recheck what a revision changes</text>
+  
+  <text class="label" x="36" y="106" text-anchor="start">Revision 3</text><text class="label" x="36" y="188" text-anchor="start">Revision 4</text><rect x="155" y="76" width="205" height="51" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="257.5" y="108.5" text-anchor="middle">Screen build</text><rect x="381" y="76" width="205" height="51" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="483.5" y="108.5" text-anchor="middle">API build A</text><rect x="155" y="158" width="205" height="51" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="257.5" y="190.5" text-anchor="middle">Same screen build</text><rect x="381" y="158" width="205" height="51" rx="12" fill="#f9eddb" stroke="#b58348" stroke-width="1.5"/><text class="label" x="483.5" y="190.5" text-anchor="middle">API build B</text><path d="M257 128 V153" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/><path d="M483 128 V153" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/><rect x="613" y="76" width="231" height="51" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="728.5" y="108.5" text-anchor="middle">Combined tests</text><rect x="613" y="158" width="231" height="51" rx="12" fill="#def2ed" stroke="#408679" stroke-width="1.5"/><text class="label" x="728.5" y="190.5" text-anchor="middle">Rerun combined tests</text><path d="M728 128 V153" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/><text class="detail" x="155" y="247" text-anchor="start">Independent screen test results can carry forward when their inputs match.</text>
+</svg>

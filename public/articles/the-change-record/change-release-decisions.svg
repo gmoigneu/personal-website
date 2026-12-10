@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="438" viewBox="0 0 880 438" role="img" aria-labelledby="title description">
+  <title id="title">Evidence for each release decision</title>
+  <desc id="description">Verification supports approving a candidate. Preview validation supports starting a canary. The observed canary results determine whether to expand exposure or pause and recover.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14665c"/>
+    </marker>
+    <marker id="pause-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9c5914"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #183041; }
+    .title { font-size: 34px; font-weight: 720; }
+    .label { font-size: 21px; font-weight: 690; }
+    .detail { font-size: 18px; fill: #42586a; }
+    .condition { font-size: 17px; fill: #734313; }
+  </style>
+  <rect x="1" y="1" width="878" height="436" rx="24" fill="#f3f7fa" stroke="#c7d5df" stroke-width="2"/>
+  <text class="title" x="36" y="53">Evidence for each release decision</text>
+  <text class="detail" x="36" y="83">Tie each step to what you checked or observed.</text>
+
+  <g fill="#fff" stroke="#bdcedb" stroke-width="1.5">
+    <rect x="36" y="109" width="244" height="113" rx="12"/>
+    <rect x="318" y="109" width="244" height="113" rx="12"/>
+    <rect x="600" y="109" width="244" height="113" rx="12"/>
+  </g>
+  <text class="label" x="53" y="141">Verification</text>
+  <text class="detail" x="53" y="174">Requirement tests</text>
+  <text class="detail" x="53" y="198">Compatibility evidence</text>
+  <text class="label" x="335" y="141">Preview validation</text>
+  <text class="detail" x="335" y="174">Representative workflow</text>
+  <text class="detail" x="335" y="198">Observed outcome</text>
+  <text class="label" x="617" y="141">Canary results</text>
+  <text class="detail" x="617" y="174">Observed user outcome</text>
+  <text class="detail" x="617" y="198">Error rate and latency</text>
+
+  <g fill="none" stroke="#14665c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M158 222 V261"/>
+    <path d="M440 222 V261"/>
+    <path d="M722 222 V261"/>
+    <path d="M280 294 H312"/>
+    <path d="M562 294 H594"/>
+  </g>
+  <g fill="#def2ed" stroke="#408679" stroke-width="1.5">
+    <rect x="36" y="266" width="244" height="56" rx="11"/>
+    <rect x="318" y="266" width="244" height="56" rx="11"/>
+    <rect x="600" y="266" width="244" height="56" rx="11"/>
+  </g>
+  <text class="label" x="158" y="301" text-anchor="middle">Approve the candidate</text>
+  <text class="label" x="440" y="301" text-anchor="middle">Start a canary</text>
+  <text class="label" x="722" y="301" text-anchor="middle">Expand exposure</text>
+
+  <path d="M585 294 V383 H595" fill="none" stroke="#9c5914" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pause-arrow)"/>
+  <text class="condition" x="567" y="388" text-anchor="end">If canary results miss a limit</text>
+  <rect x="600" y="358" width="244" height="51" rx="11" fill="#f9eddb" stroke="#b58348" stroke-width="1.5"/>
+  <text class="label" x="722" y="391" text-anchor="middle">Pause or recover</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="271" viewBox="0 0 880 271" role="img" aria-labelledby="title description">
+  <title id="title">Different risks call for different evidence</title>
+  <desc id="description">A routine fix can proceed after standard tests. A change to customer data can require a recovery test and a release to a small group first.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#14665c"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #183041; }
+    .title { font-size: 32px; font-weight: 720; }
+    .label { font-size: 20px; font-weight: 690; }
+    .detail { font-size: 18px; fill: #42586a; }
+    .small { font-size: 16px; fill: #245c55; }
+    .mono { font-family: ui-monospace, Menlo, monospace; font-size: 17px; fill: #245c55; }
+  </style>
+  <rect x="1" y="1" width="878" height="269" rx="24" fill="#f3f7fa" stroke="#c7d5df" stroke-width="2"/>
+  <text class="title" x="36" y="49" text-anchor="start">Different risks call for different evidence</text>
+  
+  <rect x="36" y="95" width="390" height="106" rx="12" fill="#def2ed" stroke="#408679" stroke-width="1.5"/><text class="label" x="52" y="126" text-anchor="start">Routine fix</text><text class="detail" x="52" y="153" text-anchor="start">Standard tests</text><text class="detail" x="52" y="177" text-anchor="start">Proceed when policy accepts the evidence</text><rect x="454" y="95" width="390" height="106" rx="12" fill="#f9eddb" stroke="#b58348" stroke-width="1.5"/><text class="label" x="470" y="126" text-anchor="start">Change to customer data</text><text class="detail" x="470" y="153" text-anchor="start">Standard tests plus a recovery test</text><text class="detail" x="470" y="177" text-anchor="start">Release to a small group first</text><text class="small" x="36" y="241" text-anchor="start">Example release rules</text>
+</svg>

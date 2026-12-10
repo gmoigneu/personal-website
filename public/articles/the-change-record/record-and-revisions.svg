@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="351" viewBox="0 0 880 351" role="img" aria-labelledby="title description">
+  <title id="title">One change ID, separate candidate revisions</title>
+  <desc id="description">Change CHG-042 keeps its ID. Candidate revisions 3 and 4 identify their own builds, configuration, test results, and decisions.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#14665c"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #183041; }
+    .title { font-size: 32px; font-weight: 720; }
+    .label { font-size: 20px; font-weight: 690; }
+    .detail { font-size: 18px; fill: #42586a; }
+    .small { font-size: 16px; fill: #245c55; }
+    .mono { font-family: ui-monospace, Menlo, monospace; font-size: 17px; fill: #245c55; }
+  </style>
+  <rect x="1" y="1" width="878" height="349" rx="24" fill="#f3f7fa" stroke="#c7d5df" stroke-width="2"/>
+  <text class="title" x="36" y="49" text-anchor="start">One change ID, separate candidate revisions</text>
+  
+  <rect x="36" y="91" width="808" height="62" rx="12" fill="#def2ed" stroke="#408679" stroke-width="1.5"/><text class="label" x="440.0" y="129.0" text-anchor="middle">Change CHG-042</text><path d="M440 153 V182 H228 V209" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/><path d="M440 182 H652 V209" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/><circle cx="440" cy="182" r="4.5" fill="#14665c"/><rect x="36" y="215" width="384" height="104" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="52" y="246" text-anchor="start">Candidate revision 3</text><text class="detail" x="52" y="273" text-anchor="start">Builds and configuration for revision 3</text><text class="detail" x="52" y="297" text-anchor="start">Test results and decisions for revision 3</text><rect x="460" y="215" width="384" height="104" rx="12" fill="#e8effa" stroke="#7f9cbb" stroke-width="1.5"/><text class="label" x="476" y="246" text-anchor="start">Candidate revision 4</text><text class="detail" x="476" y="273" text-anchor="start">Builds and configuration for revision 4</text><text class="detail" x="476" y="297" text-anchor="start">Test results and decisions for revision 4</text>
+</svg>
