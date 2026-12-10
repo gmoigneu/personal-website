@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="318" viewBox="0 0 880 318" role="img" aria-labelledby="title description">
+  <title id="title">A delivery service tracks decisions as events</title>
+  <desc id="description">Build evidence identifies the exact image digest. Review approval identifies the candidate. Deployment results identify the environment. The service records these events and shows the current state.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#14665c"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #183041; }
+    .title { font-size: 32px; font-weight: 720; }
+    .label { font-size: 20px; font-weight: 690; }
+    .detail { font-size: 18px; fill: #42586a; }
+    .small { font-size: 16px; fill: #245c55; }
+    .mono { font-family: ui-monospace, Menlo, monospace; font-size: 17px; fill: #245c55; }
+  </style>
+  <rect x="1" y="1" width="878" height="316" rx="24" fill="#f3f7fa" stroke="#c7d5df" stroke-width="2"/>
+  <text class="title" x="36" y="49" text-anchor="start">A delivery service tracks decisions as events</text>
+  
+  <rect x="36" y="94" width="350" height="55" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="211.0" y="128.5" text-anchor="middle">Build evidence · exact image digest</text><rect x="36" y="163" width="350" height="55" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="211.0" y="197.5" text-anchor="middle">Review approval · candidate revision</text><rect x="36" y="232" width="350" height="55" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="211.0" y="266.5" text-anchor="middle">Deployment result · environment</text><path d="M386 122 H452 V259 H386" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="452" cy="190" r="4.5" fill="#14665c"/><path d="M386 190 H511" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/><rect x="517" y="125" width="327" height="127" rx="12" fill="#def2ed" stroke="#408679" stroke-width="1.5"/><text class="label" x="533" y="156" text-anchor="start">Delivery service</text><text class="detail" x="533" y="183" text-anchor="start">Current state: canary running</text><text class="detail" x="533" y="207" text-anchor="start">History: decisions and results</text>
+</svg>

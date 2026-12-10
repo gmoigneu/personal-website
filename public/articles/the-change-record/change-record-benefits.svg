@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="304" viewBox="0 0 880 304" role="img" aria-labelledby="title description">
+  <title id="title">What teams gain from one record</title>
+  <desc id="description">A change record supports review of the whole change, release rules matched to risk, human oversight of approvals, and repeatable agent evaluations.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#14665c"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #183041; }
+    .title { font-size: 32px; font-weight: 720; }
+    .label { font-size: 20px; font-weight: 690; }
+    .detail { font-size: 18px; fill: #42586a; }
+    .small { font-size: 16px; fill: #245c55; }
+    .mono { font-family: ui-monospace, Menlo, monospace; font-size: 17px; fill: #245c55; }
+  </style>
+  <rect x="1" y="1" width="878" height="302" rx="24" fill="#f3f7fa" stroke="#c7d5df" stroke-width="2"/>
+  <text class="title" x="36" y="49" text-anchor="start">What teams gain from one record</text>
+  
+  <rect x="36" y="96" width="390" height="80" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="52" y="127" text-anchor="start">Review together</text><text class="detail" x="52" y="154" text-anchor="start">See the whole change at once</text><rect x="454" y="96" width="390" height="80" rx="12" fill="#def2ed" stroke="#408679" stroke-width="1.5"/><text class="label" x="470" y="127" text-anchor="start">Release by risk</text><text class="detail" x="470" y="154" text-anchor="start">Set the evidence each change needs</text><rect x="36" y="192" width="390" height="80" rx="12" fill="#e8effa" stroke="#7f9cbb" stroke-width="1.5"/><text class="label" x="52" y="223" text-anchor="start">Check approvals</text><text class="detail" x="52" y="250" text-anchor="start">Compare decisions with actual outcomes</text><rect x="454" y="192" width="390" height="80" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="470" y="223" text-anchor="start">Improve agents</text><text class="detail" x="470" y="250" text-anchor="start">Turn repeated failures into evaluations</text>
+</svg>

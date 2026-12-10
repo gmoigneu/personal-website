@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="306" viewBox="0 0 880 306" role="img" aria-labelledby="title description">
+  <title id="title">Find the change record from a commit</title>
+  <desc id="description">A commit trailer records the change ID in the commit message. A Git note can add a reference later. Both point to the same change history.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#14665c"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #183041; }
+    .title { font-size: 32px; font-weight: 720; }
+    .label { font-size: 20px; font-weight: 690; }
+    .detail { font-size: 18px; fill: #42586a; }
+    .small { font-size: 16px; fill: #245c55; }
+    .mono { font-family: ui-monospace, Menlo, monospace; font-size: 17px; fill: #245c55; }
+  </style>
+  <rect x="1" y="1" width="878" height="304" rx="24" fill="#f3f7fa" stroke="#c7d5df" stroke-width="2"/>
+  <text class="title" x="36" y="49" text-anchor="start">Find the change record from a commit</text>
+  
+  <rect x="36" y="99" width="366" height="80" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="52" y="130" text-anchor="start">Commit trailer</text><text class="detail" x="52" y="157" text-anchor="start">Delivery-Change: CHG-042</text><rect x="36" y="195" width="366" height="80" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="52" y="226" text-anchor="start">Git note</text><text class="detail" x="52" y="253" text-anchor="start">Reference added after the commit exists</text><path d="M402 139 H464 V235 H402" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="464" cy="187" r="4.5" fill="#14665c"/><path d="M464 187 H525" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/><rect x="531" y="140" width="313" height="94" rx="12" fill="#def2ed" stroke="#408679" stroke-width="1.5"/><text class="label" x="547" y="171" text-anchor="start">Change CHG-042</text><text class="detail" x="547" y="198" text-anchor="start">Record and revision history</text>
+</svg>

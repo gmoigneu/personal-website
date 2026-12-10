@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="284" viewBox="0 0 880 284" role="img" aria-labelledby="title description">
+  <title id="title">See whether users can finish the job</title>
+  <desc id="description">A user finds an invalid row, corrects it, and finishes the import. Observations from small files leave an open question about large files.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#14665c"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #183041; }
+    .title { font-size: 32px; font-weight: 720; }
+    .label { font-size: 20px; font-weight: 690; }
+    .detail { font-size: 18px; fill: #42586a; }
+    .small { font-size: 16px; fill: #245c55; }
+    .mono { font-family: ui-monospace, Menlo, monospace; font-size: 17px; fill: #245c55; }
+  </style>
+  <rect x="1" y="1" width="878" height="282" rx="24" fill="#f3f7fa" stroke="#c7d5df" stroke-width="2"/>
+  <text class="title" x="36" y="49" text-anchor="start">See whether users can finish the job</text>
+  
+  <rect x="36" y="97" width="238" height="53" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="155.0" y="130.5" text-anchor="middle">Find the invalid row</text><rect x="321" y="97" width="238" height="53" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="440.0" y="130.5" text-anchor="middle">Correct the row</text><rect x="606" y="97" width="238" height="53" rx="12" fill="#def2ed" stroke="#408679" stroke-width="1.5"/><text class="label" x="725.0" y="130.5" text-anchor="middle">Finish the import</text><path d="M274 124 H315" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/><path d="M559 124 H600" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/><rect x="36" y="178" width="390" height="76" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="52" y="209" text-anchor="start">Example observation</text><text class="detail" x="52" y="236" text-anchor="start">Users completed imports with small files</text><rect x="454" y="178" width="390" height="76" rx="12" fill="#f9eddb" stroke="#b58348" stroke-width="1.5"/><text class="label" x="470" y="209" text-anchor="start">Still to learn</text><text class="detail" x="470" y="236" text-anchor="start">Can users finish with large files?</text>
+</svg>

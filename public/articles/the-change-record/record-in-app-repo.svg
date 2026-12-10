@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title description">
+  <title id="title">Store the record alongside the code</title>
+  <desc id="description">The application repository contains its code, tests, and a change record. The pull request points to the record by change ID.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#14665c"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #183041; }
+    .title { font-size: 32px; font-weight: 720; }
+    .label { font-size: 20px; font-weight: 690; }
+    .detail { font-size: 18px; fill: #42586a; }
+    .small { font-size: 16px; fill: #245c55; }
+    .mono { font-family: ui-monospace, Menlo, monospace; font-size: 17px; fill: #245c55; }
+  </style>
+  <rect x="1" y="1" width="878" height="298" rx="24" fill="#f3f7fa" stroke="#c7d5df" stroke-width="2"/>
+  <text class="title" x="36" y="49" text-anchor="start">Store the record alongside the code</text>
+  
+  <rect x="36" y="96" width="384" height="172" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="55" y="129" text-anchor="start">Application repository</text><rect x="55" y="144" width="346" height="32" rx="7" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="detail" x="70" y="166" text-anchor="start">Application code</text><rect x="55" y="183" width="346" height="32" rx="7" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="detail" x="70" y="205" text-anchor="start">Tests</text><rect x="55" y="222" width="346" height="32" rx="7" fill="#def2ed" stroke="#408679" stroke-width="1.5"/><text class="label" x="70" y="244" text-anchor="start">Change record</text><rect x="504" y="188" width="340" height="81" rx="12" fill="#e8effa" stroke="#7f9cbb" stroke-width="1.5"/><text class="label" x="520" y="219" text-anchor="start">Pull request</text><text class="detail" x="520" y="246" text-anchor="start">References the change ID</text><path d="M504 238 H407" fill="none" stroke="#14665c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+</svg>

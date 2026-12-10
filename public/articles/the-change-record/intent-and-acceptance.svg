@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="297" viewBox="0 0 880 297" role="img" aria-labelledby="title description">
+  <title id="title">Define the outcome before writing code</title>
+  <desc id="description">For the import screen, the goal is to fix invalid rows without restarting. The acceptance criterion says to preserve valid rows when the user edits an invalid row.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#14665c"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #183041; }
+    .title { font-size: 32px; font-weight: 720; }
+    .label { font-size: 20px; font-weight: 690; }
+    .detail { font-size: 18px; fill: #42586a; }
+    .small { font-size: 16px; fill: #245c55; }
+    .mono { font-family: ui-monospace, Menlo, monospace; font-size: 17px; fill: #245c55; }
+  </style>
+  <rect x="1" y="1" width="878" height="295" rx="24" fill="#f3f7fa" stroke="#c7d5df" stroke-width="2"/>
+  <text class="title" x="36" y="49" text-anchor="start">Define the outcome before writing code</text>
+  
+  <rect x="36" y="99" width="355" height="112" rx="12" fill="#def2ed" stroke="#408679" stroke-width="1.5"/><text class="label" x="52" y="130" text-anchor="start">Goal</text><text class="detail" x="52" y="157" text-anchor="start">Let users fix an invalid row</text><text class="detail" x="52" y="181" text-anchor="start">without restarting the import.</text><rect x="426" y="99" width="418" height="157" rx="12" fill="#fff" stroke="#bdcedb" stroke-width="1.5"/><text class="label" x="445" y="130" text-anchor="start">Import preview</text><rect x="445" y="144" width="380" height="28" rx="6" fill="#def2ed" stroke="#408679" stroke-width="1.5"/><text class="small" x="460" y="164" text-anchor="start">Row 1   Valid. Keep it.</text><rect x="445" y="179" width="380" height="28" rx="6" fill="#f9eddb" stroke="#b58348" stroke-width="1.5"/><text class="small" x="460" y="199" text-anchor="start">Row 2   Invalid. Edit it.</text><rect x="445" y="214" width="380" height="28" rx="6" fill="#def2ed" stroke="#408679" stroke-width="1.5"/><text class="small" x="460" y="234" text-anchor="start">Row 3   Valid. Keep it.</text><text class="small" x="36" y="239" text-anchor="start">Acceptance criterion</text><text class="detail" x="36" y="265" text-anchor="start">Keep valid rows when the user corrects one.</text>
+</svg>
